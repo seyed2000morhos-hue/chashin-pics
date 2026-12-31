@@ -1,0 +1,31 @@
+name: Unzip Chashin Photos
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip 56 photos
+        run: |
+          if [ -f "Chashin_Photos_56.zip" ]; then
+            unzip -o Chashin_Photos_56.zip
+          fi
+
+      - name: Commit and push photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add R*.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract 56 Chashin product photos"
+            git push
+          fi
